@@ -2,6 +2,7 @@
 
 import { getPayload } from 'payload'
 import config from '@payload-config'
+import { Resend } from 'resend'
 import { z } from 'zod'
 
 const schema = z.object({
@@ -23,6 +24,46 @@ export type FormState = {
 function field(formData: FormData, key: string) {
   const value = formData.get(key)
   return typeof value === 'string' && value.trim() !== '' ? value : undefined
+}
+
+async function sendNotification(args: {
+  name: string
+  email: string
+  phone?: string
+  travelers?: number
+  travelDate?: string
+  language: string
+  message: string
+  tourTitle?: string
+}) {
+  const apiKey = process.env.RESEND_API_KEY
+  const to = process.env.NOTIFY_EMAIL
+  if (!apiKey || !to) {
+    console.warn('Email not sent: RESEND_API_KEY or NOTIFY_EMAIL is missing')
+    return
+  }
+
+  const resend = new Resend(apiKey)
+  const { error } = await resend.emails.send({
+    from: process.env.EMAIL_FROM ?? 'Delta Loom <onboarding@resend.dev>',
+    to,
+    replyTo: args.email,
+    subject: `New inquiry from ${args.name}`.replace(/[\r\n]+/g, ' '),
+    text: [
+      `Name: ${args.name}`,
+      `Email: ${args.email}`,
+      `Phone: ${args.phone ?? '-'}`,
+      `Tour: ${args.tourTitle ?? '-'}`,
+      `Travelers: ${args.travelers ?? '-'}`,
+      `Travel date: ${args.travelDate ?? '-'}`,
+      `Language: ${args.language}`,
+      '',
+      'Message:',
+      args.message,
+    ].join('\n'),
+  })
+
+  if (error) console.error('Email send failed:', error)
 }
 
 export async function submitInquiry(
@@ -51,6 +92,7 @@ export async function submitInquiry(
 
   try {
     const payload = await getPayload({ config })
+
     await payload.create({
       collection: 'inquiries',
       data: {
@@ -59,6 +101,34 @@ export async function submitInquiry(
         ...(travelDate ? { travelDate } : {}),
       },
     })
+
+    // ইনকোয়ারি সেভ হয়ে গেছে; ইমেইল ব্যর্থ হলেও গ্রাহক সফল বার্তা পাবেন
+    try {
+      let tourTitle: string | undefined
+      if (rest.tour) {
+        const tourDoc = await payload.findByID({
+          collection: 'tours',
+          id: rest.tour,
+          locale: 'en',
+          depth: 0,
+        })
+        tourTitle = tourDoc.title
+      }
+
+      await sendNotification({
+        name: rest.name,
+        email: rest.email,
+        phone: rest.phone,
+        travelers: rest.travelers,
+        travelDate,
+        language: locale,
+        message: rest.message,
+        tourTitle,
+      })
+    } catch (mailErr) {
+      console.error('Notification failed:', mailErr)
+    }
+
     return { status: 'success' }
   } catch (err) {
     console.error('Inquiry save failed:', err)
