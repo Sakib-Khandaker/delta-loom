@@ -4,11 +4,28 @@
     "tours": "Tours",
     "destinations": "Destinations",
     "about": "About",
-    "contact": "Contact"
+    "contact": "Contact",
+    "menu": "Menu"
   },
   "Home": {
     "title": "Discover the heart of Bengal",
-    "subtitle": "Rivers, forests, and living culture, guided by people who call the delta home."
+    "subtitle": "Rivers, forests, and living culture, guided by people who call the delta home.",
+    "featured": "Featured tours",
+    "viewAll": "View all tours",
+    "explore": "Explore tours"
+  },
+  "Tours": {
+    "title": "Our Tours",
+    "empty": "No tours available yet.",
+    "days": "{count, plural, one {# day} other {# days}}",
+    "itinerary": "Itinerary",
+    "day": "Day {number}"
+  },
+  "Destinations": {
+    "title": "Destinations",
+    "empty": "No destinations available yet.",
+    "toursIn": "Tours in {name}",
+    "noTours": "No tours here yet."
   },
   "Footer": {
     "tagline": "Journeys woven from the heart of the delta.",
