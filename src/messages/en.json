@@ -1,0 +1,17 @@
+{
+  "Nav": {
+    "home": "Home",
+    "tours": "Tours",
+    "destinations": "Destinations",
+    "about": "About",
+    "contact": "Contact"
+  },
+  "Home": {
+    "title": "Discover the heart of Bengal",
+    "subtitle": "Rivers, forests, and living culture, guided by people who call the delta home."
+  },
+  "Footer": {
+    "tagline": "Journeys woven from the heart of the delta.",
+    "rights": "All rights reserved."
+  }
+}
