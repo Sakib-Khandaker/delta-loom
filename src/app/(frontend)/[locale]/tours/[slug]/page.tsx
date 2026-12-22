@@ -3,6 +3,7 @@ import { getPayload } from 'payload'
 import config from '@payload-config'
 import { RichText } from '@payloadcms/richtext-lexical/react'
 import { setRequestLocale, getTranslations } from 'next-intl/server'
+import { Link } from '@/i18n/navigation'
 
 export default async function TourPage({
   params,
@@ -30,6 +31,13 @@ export default async function TourPage({
   return (
     <article className="mx-auto max-w-4xl px-4 py-12">
       <h1 className="text-4xl font-bold tracking-tight">{tour.title}</h1>
+      <Link
+        href={`/contact?tour=${tour.id}`}
+        className="mt-6 inline-block rounded-lg bg-stone-900 px-6 py-3 text-white hover:bg-stone-700"
+      >
+        {t('inquire')}
+      </Link>
+      
       <p className="mt-3 text-stone-600">
         {t('days', { count: tour.durationDays })} ·{' '}
         <span className="font-semibold">${tour.priceUSD}</span>
