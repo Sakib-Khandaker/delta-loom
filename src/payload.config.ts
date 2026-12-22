@@ -4,6 +4,8 @@ import path from 'path'
 import { buildConfig } from 'payload'
 import { fileURLToPath } from 'url'
 import sharp from 'sharp'
+import { Destinations } from './collections/Destinations'
+import { Tours } from './collections/Tours'
 
 import { Users } from './collections/Users'
 import { Media } from './collections/Media'
@@ -18,7 +20,16 @@ export default buildConfig({
       baseDir: path.resolve(dirname),
     },
   },
-  collections: [Users, Media],
+  collections: [Users, Media, Destinations, Tours],
+  localization: {
+    locales: [
+      { label: 'English', code: 'en' },
+      { label: 'বাংলা', code: 'bn' },
+    ],
+    defaultLocale: 'en',
+    fallback: true, // বাংলা খালি থাকলে ইংরেজি দেখাবে
+  },
+  
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {
@@ -31,4 +42,5 @@ export default buildConfig({
   }),
   sharp,
   plugins: [],
+
 })
