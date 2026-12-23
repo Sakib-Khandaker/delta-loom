@@ -42,6 +42,7 @@
     "sending": "Sending...",
     "invalid": "Please check this field.",
     "error": "Something went wrong. Please try again.",
+        "captchaError": "Verification failed. Please try again.",
     "successTitle": "Thank you!",
     "successText": "We received your inquiry and will reply by email soon."
   },

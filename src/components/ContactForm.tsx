@@ -1,7 +1,8 @@
 'use client'
 
-import { useActionState } from 'react'
+import { useActionState, useEffect, useRef } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
+import { Turnstile, type TurnstileInstance } from '@marsidev/react-turnstile'
 import { submitInquiry, type FormState } from '@/actions/inquiry'
 
 type TourOption = { id: number; title: string }
@@ -21,6 +22,12 @@ export function ContactForm({
   const t = useTranslations('Contact')
   const locale = useLocale()
   const [state, formAction, pending] = useActionState(submitInquiry, initialState)
+  const turnstileRef = useRef<TurnstileInstance>(null)
+
+  // প্রতিটি টোকেন একবারই কাজ করে, তাই ব্যর্থ হলে নতুন টোকেন নিন
+  useEffect(() => {
+    if (state.status === 'error') turnstileRef.current?.reset()
+  }, [state])
 
   if (state.status === 'success') {
     return (
@@ -108,7 +115,16 @@ export function ContactForm({
         {err('message')}
       </label>
 
-      {state.status === 'error' && !state.fieldErrors && (
+      <Turnstile
+        ref={turnstileRef}
+        siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? ''}
+        options={{ language: locale === 'bn' ? 'bn' : 'en' }}
+      />
+
+      {state.status === 'error' && state.captchaFailed && (
+        <p className="text-sm text-red-600">{t('captchaError')}</p>
+      )}
+      {state.status === 'error' && !state.fieldErrors && !state.captchaFailed && (
         <p className="text-sm text-red-600">{t('error')}</p>
       )}
 

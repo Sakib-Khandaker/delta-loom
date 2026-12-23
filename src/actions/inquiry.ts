@@ -19,11 +19,32 @@ const schema = z.object({
 export type FormState = {
   status: 'idle' | 'success' | 'error'
   fieldErrors?: Record<string, string[] | undefined>
+  captchaFailed?: boolean
 }
 
 function field(formData: FormData, key: string) {
   const value = formData.get(key)
   return typeof value === 'string' && value.trim() !== '' ? value : undefined
+}
+
+async function verifyTurnstile(token: string | undefined) {
+  const secret = process.env.TURNSTILE_SECRET_KEY
+  if (!secret) {
+    console.warn('TURNSTILE_SECRET_KEY is missing')
+    // ডেভে চালু থাকবে, লাইভে কী না থাকলে ফর্ম বন্ধ থাকবে
+    return process.env.NODE_ENV !== 'production'
+  }
+  if (!token) return false
+
+  const res = await fetch(
+    'https://challenges.cloudflare.com/turnstile/v0/siteverify',
+    {
+      method: 'POST',
+      body: new URLSearchParams({ secret, response: token }),
+    },
+  )
+  const data = (await res.json()) as { success: boolean }
+  return data.success
 }
 
 async function sendNotification(args: {
@@ -71,7 +92,12 @@ export async function submitInquiry(
   formData: FormData,
 ): Promise<FormState> {
   // লুকানো "হানিপট" ফিল্ড: বট এটি পূরণ করে, মানুষ দেখতেই পায় না
-  if (field(formData, 'website')) return { status: 'success' }
+    if (field(formData, 'website')) return { status: 'success' }
+
+    const captchaOk = await verifyTurnstile(
+      field(formData, 'cf-turnstile-response'),
+    )
+    if (!captchaOk) return { status: 'error', captchaFailed: true }
 
   const parsed = schema.safeParse({
     name: field(formData, 'name'),
