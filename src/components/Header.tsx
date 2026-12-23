@@ -1,10 +1,14 @@
-import { getTranslations } from 'next-intl/server'
+import { getLocale, getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
+import { getSiteSettings } from '@/lib/data'
 import { LanguageSwitcher } from './LanguageSwitcher'
 import { MobileNav } from './MobileNav'
 
 export async function Header() {
   const t = await getTranslations('Nav')
+  const locale = (await getLocale()) as 'en' | 'bn'
+  const settings = await getSiteSettings(locale)
+  const logo = typeof settings.logo === 'object' ? settings.logo : null
 
   const items = [
     { href: '/', label: t('home') },
@@ -17,7 +21,18 @@ export async function Header() {
   return (
     <header className="relative border-b border-stone-200 bg-white">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4">
-        <Link href="/" className="text-xl font-semibold tracking-tight">
+        <Link
+          href="/"
+          className="flex items-center gap-2 text-xl font-semibold tracking-tight"
+        >
+          {logo?.url && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={logo.url}
+              alt=""
+              className="h-9 w-9 rounded-full object-cover"
+            />
+          )}
           Delta Loom Travels
         </Link>
 

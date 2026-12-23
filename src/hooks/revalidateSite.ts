@@ -2,6 +2,7 @@ import { revalidatePath } from 'next/cache'
 import type {
   CollectionAfterChangeHook,
   CollectionAfterDeleteHook,
+  GlobalAfterChangeHook,
 } from 'payload'
 
 function refreshSite() {
@@ -20,6 +21,11 @@ export const revalidateSite: CollectionAfterChangeHook = ({ doc }) => {
 }
 
 export const revalidateSiteOnDelete: CollectionAfterDeleteHook = ({ doc }) => {
+  refreshSite()
+  return doc
+}
+
+export const revalidateSiteGlobal: GlobalAfterChangeHook = ({ doc }) => {
   refreshSite()
   return doc
 }

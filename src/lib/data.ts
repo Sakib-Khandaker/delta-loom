@@ -39,3 +39,8 @@ export const getPage = cache(async (slug: string, locale: Locale) => {
   })
   return docs[0] ?? null
 })
+
+export const getSiteSettings = cache(async (locale: Locale) => {
+  const payload = await getPayload({ config })
+  return payload.findGlobal({ slug: 'site-settings', locale, depth: 1 })
+})

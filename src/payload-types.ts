@@ -95,8 +95,12 @@ export interface Config {
     defaultIDType: number;
   };
   fallbackLocale: ('false' | 'none' | 'null') | false | null | ('en' | 'bn') | ('en' | 'bn')[];
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    'site-settings': SiteSetting;
+  };
+  globalsSelect: {
+    'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
+  };
   locale: 'en' | 'bn';
   widgets: {
     collections: CollectionsWidget;
@@ -554,6 +558,92 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings".
+ */
+export interface SiteSetting {
+  id: number;
+  logo?: (number | null) | Media;
+  contact?: {
+    /**
+     * e.g. +8801XXXXXXXXX
+     */
+    phone?: string | null;
+    /**
+     * Digits with country code, no + or spaces, e.g. 8801XXXXXXXXX
+     */
+    whatsapp?: string | null;
+    email?: string | null;
+    address?: string | null;
+    /**
+     * e.g. Saturday - Thursday, 9:00 AM - 10:00 PM
+     */
+    openingHours?: string | null;
+  };
+  /**
+   * Paste full links. Empty ones are hidden on the site.
+   */
+  social?: {
+    facebook?: string | null;
+    instagram?: string | null;
+    twitter?: string | null;
+    linkedin?: string | null;
+  };
+  /**
+   * Google Maps > your office > Share > Embed a map > copy the src="..." link only.
+   */
+  mapEmbedUrl?: string | null;
+  showPayments?: boolean | null;
+  /**
+   * Show only methods you really accept.
+   */
+  paymentMethods?:
+    | {
+        name: string;
+        logo?: (number | null) | Media;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "site-settings_select".
+ */
+export interface SiteSettingsSelect<T extends boolean = true> {
+  logo?: T;
+  contact?:
+    | T
+    | {
+        phone?: T;
+        whatsapp?: T;
+        email?: T;
+        address?: T;
+        openingHours?: T;
+      };
+  social?:
+    | T
+    | {
+        facebook?: T;
+        instagram?: T;
+        twitter?: T;
+        linkedin?: T;
+      };
+  mapEmbedUrl?: T;
+  showPayments?: T;
+  paymentMethods?:
+    | T
+    | {
+        name?: T;
+        logo?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

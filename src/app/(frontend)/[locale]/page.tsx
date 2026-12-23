@@ -7,6 +7,8 @@ import { TourCard } from '@/components/TourCard'
 import { JsonLd } from '@/components/JsonLd'
 import { localizedAlternates, siteName, siteUrl } from '@/lib/seo'
 
+import { LocationMap } from '@/components/LocationMap'
+
 export async function generateMetadata({
   params,
 }: {
@@ -78,6 +80,7 @@ export default async function HomePage({
           </ul>
         </section>
       )}
+      <LocationMap />
     </>
   )
 }

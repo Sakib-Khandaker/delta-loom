@@ -11,6 +11,7 @@ import { Users } from './collections/Users'
 import { Media } from './collections/Media'
 import { Inquiries } from './collections/Inquiries'
 import { Pages } from './collections/Pages'
+import { SiteSettings } from './globals/SiteSettings'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -23,6 +24,7 @@ export default buildConfig({
     },
   },
   collections: [Users, Media, Destinations, Tours, Inquiries, Pages],
+  globals: [SiteSettings],
   localization: {
     locales: [
       { label: 'English', code: 'en' },
