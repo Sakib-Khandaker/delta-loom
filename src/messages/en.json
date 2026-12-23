@@ -43,9 +43,10 @@
     "sending": "Sending...",
     "invalid": "Please check this field.",
     "error": "Something went wrong. Please try again.",
-        "captchaError": "Verification failed. Please try again.",
+    "captchaError": "Verification failed. Please try again.",
     "successTitle": "Thank you!",
-    "successText": "We received your inquiry and will reply by email soon."
+    "successText": "We received your inquiry and will reply by email soon.",
+    "consent": "By sending this form you agree that we use your details to reply to your inquiry. See our <link>Privacy Policy</link>."
   },
   "About": {
     "title": "About Delta Loom Travels",
@@ -63,6 +64,8 @@
   },
   "Footer": {
     "tagline": "Journeys woven from the heart of the delta.",
-    "rights": "All rights reserved."
+    "rights": "All rights reserved.",
+    "privacy": "Privacy Policy",
+    "terms": "Terms & Conditions"
   }
 }

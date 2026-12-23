@@ -21,16 +21,18 @@ function entry(path: string, lastModified?: string) {
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const payload = await getPayload({ config })
 
-  const [tours, destinations] = await Promise.all([
-    payload.find({ collection: 'tours', depth: 0, limit: 1000 }),
-    payload.find({ collection: 'destinations', depth: 0, limit: 1000 }),
-  ])
+    const [tours, destinations, pages] = await Promise.all([
+        payload.find({ collection: 'tours', depth: 0, limit: 1000 }),
+        payload.find({ collection: 'destinations', depth: 0, limit: 1000 }),
+        payload.find({ collection: 'pages', depth: 0, limit: 100 }),
+    ])
 
-  return [
-    ...staticPaths.map((p) => entry(p)),
-    ...tours.docs.map((d) => entry(`/tours/${d.slug}`, d.updatedAt)),
-    ...destinations.docs.map((d) =>
-      entry(`/destinations/${d.slug}`, d.updatedAt),
+    return [
+        ...staticPaths.map((p) => entry(p)),
+        ...tours.docs.map((d) => entry(`/tours/${d.slug}`, d.updatedAt)),
+        ...destinations.docs.map((d) =>
+        entry(`/destinations/${d.slug}`, d.updatedAt),
     ),
+    ...pages.docs.map((d) => entry(`/legal/${d.slug}`, d.updatedAt)),
   ]
 }

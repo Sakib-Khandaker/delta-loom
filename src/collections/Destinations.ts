@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload'
+import { revalidateSite, revalidateSiteOnDelete } from '@/hooks/revalidateSite'
 
 export const Destinations: CollectionConfig = {
   slug: 'destinations',
@@ -7,7 +8,11 @@ export const Destinations: CollectionConfig = {
     defaultColumns: ['name', 'slug', 'updatedAt'],
   },
   access: {
-    read: () => true, // সবাই পড়তে পারবে (ওয়েবসাইটের জন্য)
+    read: () => true,
+  },
+  hooks: {
+    afterChange: [revalidateSite],
+    afterDelete: [revalidateSiteOnDelete],
   },
   fields: [
     { name: 'name', type: 'text', required: true, localized: true },

@@ -5,6 +5,8 @@ import { useLocale, useTranslations } from 'next-intl'
 import { Turnstile, type TurnstileInstance } from '@marsidev/react-turnstile'
 import { submitInquiry, type FormState } from '@/actions/inquiry'
 
+import { Link } from '@/i18n/navigation'
+
 type TourOption = { id: number; title: string }
 
 const initialState: FormState = { status: 'idle' }
@@ -114,6 +116,16 @@ export function ContactForm({
         />
         {err('message')}
       </label>
+
+      <p className="text-xs text-stone-500">
+        {t.rich('consent', {
+          link: (chunks) => (
+            <Link href="/legal/privacy-policy" className="underline">
+              {chunks}
+            </Link>
+          ),
+        })}
+      </p>
 
       <Turnstile
         ref={turnstileRef}

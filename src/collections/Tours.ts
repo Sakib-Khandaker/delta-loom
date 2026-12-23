@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload'
+import { revalidateSite, revalidateSiteOnDelete } from '@/hooks/revalidateSite'
 
 export const Tours: CollectionConfig = {
   slug: 'tours',
@@ -8,6 +9,10 @@ export const Tours: CollectionConfig = {
   },
   access: {
     read: () => true,
+  },
+  hooks: {
+    afterChange: [revalidateSite],
+    afterDelete: [revalidateSiteOnDelete],
   },
   fields: [
     { name: 'title', type: 'text', required: true, localized: true },

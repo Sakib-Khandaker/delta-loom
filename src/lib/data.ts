@@ -27,3 +27,15 @@ export const getDestination = cache(async (slug: string, locale: Locale) => {
   })
   return docs[0] ?? null
 })
+
+export const getPage = cache(async (slug: string, locale: Locale) => {
+  const payload = await getPayload({ config })
+  const { docs } = await payload.find({
+    collection: 'pages',
+    locale,
+    where: { slug: { equals: slug } },
+    depth: 0,
+    limit: 1,
+  })
+  return docs[0] ?? null
+})
