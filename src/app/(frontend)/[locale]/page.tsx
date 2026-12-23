@@ -1,8 +1,25 @@
+import type { Metadata } from 'next'
 import { getPayload } from 'payload'
 import config from '@payload-config'
 import { setRequestLocale, getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { TourCard } from '@/components/TourCard'
+import { JsonLd } from '@/components/JsonLd'
+import { localizedAlternates, siteName, siteUrl } from '@/lib/seo'
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>
+}): Promise<Metadata> {
+  const { locale } = await params
+  const t = await getTranslations({ locale, namespace: 'Meta' })
+  return {
+    title: { absolute: t('siteTitle') },
+    description: t('siteDescription'),
+    alternates: localizedAlternates(locale, '/'),
+  }
+}
 
 export default async function HomePage({
   params,
@@ -24,6 +41,15 @@ export default async function HomePage({
 
   return (
     <>
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'TravelAgency',
+          name: siteName,
+          url: siteUrl,
+        }}
+      />
+
       <section className="mx-auto max-w-6xl px-4 py-20">
         <h1 className="text-4xl font-bold tracking-tight md:text-6xl">
           {t('title')}

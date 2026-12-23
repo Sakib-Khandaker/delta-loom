@@ -4,6 +4,27 @@ import { setRequestLocale, getTranslations } from 'next-intl/server'
 import { Link } from '@/i18n/navigation'
 import { TourCard } from '@/components/TourCard'
 
+import type { Metadata } from 'next'
+import { localizedAlternates } from '@/lib/seo'
+
+import { JsonLd } from '@/components/JsonLd'
+import { absoluteUrl, siteName, siteUrl } from '@/lib/seo'
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>
+}): Promise<Metadata> {
+  const { locale } = await params
+  const t = await getTranslations({ locale, namespace: 'Tours' })
+  const m = await getTranslations({ locale, namespace: 'Meta' })
+  return {
+    title: t('title'),
+    description: m('toursDescription'),
+    alternates: localizedAlternates(locale, '/tours'),
+  }
+}
+
 export default async function ToursPage({
   params,
 }: {

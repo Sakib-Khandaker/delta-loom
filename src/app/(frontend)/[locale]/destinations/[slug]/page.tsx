@@ -5,6 +5,36 @@ import { RichText } from '@payloadcms/richtext-lexical/react'
 import { setRequestLocale, getTranslations } from 'next-intl/server'
 import { TourCard } from '@/components/TourCard'
 
+import type { Metadata } from 'next'
+import { localizedAlternates } from '@/lib/seo'
+
+import { getDestination } from '@/lib/data'
+import { absoluteUrl } from '@/lib/seo'
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string; slug: string }>
+}): Promise<Metadata> {
+  const { locale, slug } = await params
+  const destination = await getDestination(slug, locale as 'en' | 'bn')
+  if (!destination) return {}
+
+  const image = typeof destination.heroImage === 'object' ? destination .heroImage : null
+  const description = destination.summary ?? undefined
+
+  return {
+    title: destination.name,
+    description,
+    alternates: localizedAlternates(locale, `/destinations/${slug}`),
+    openGraph: {
+      title: destination.name,
+      description,
+      images: image?.url ? [absoluteUrl(image.url)] : undefined,
+    },
+  }
+}
+
 export default async function DestinationPage({
   params,
 }: {

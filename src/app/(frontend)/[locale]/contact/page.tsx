@@ -3,6 +3,24 @@ import config from '@payload-config'
 import { setRequestLocale, getTranslations } from 'next-intl/server'
 import { ContactForm } from '@/components/ContactForm'
 
+import type { Metadata } from 'next'
+import { localizedAlternates } from '@/lib/seo'
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>
+}): Promise<Metadata> {
+  const { locale } = await params
+  const t = await getTranslations({ locale, namespace: 'Contact' })
+  const m = await getTranslations({ locale, namespace: 'Meta' })
+  return {
+    title: t('title'),
+    description: m('contactDescription'),
+    alternates: localizedAlternates(locale, '/contact'),
+  }
+}
+
 export default async function ContactPage({
   params,
   searchParams,

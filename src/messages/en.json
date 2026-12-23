@@ -19,7 +19,8 @@
     "empty": "No tours available yet.",
     "days": "{count, plural, one {# day} other {# days}}",
     "itinerary": "Itinerary",
-    "day": "Day {number}"
+    "day": "Day {number}",
+    "inquire": "Inquire about this tour"
   },
   "Destinations": {
     "title": "Destinations",
@@ -51,6 +52,14 @@
     "p1": "Delta Loom Travels is a Bangladesh-based travel agency for visitors from around the world.",
     "p2": "Our name joins two ideas: the delta, the river land that shapes Bengal, and the loom, the weaving tradition that carries its stories.",
     "p3": "Every journey is planned with local guides who know the rivers, forests and villages personally."
+  },
+    "Meta": {
+    "siteTitle": "Delta Loom Travels | Bangladesh tours for international travelers",
+    "siteDescription": "Guided tours across Bangladesh, from the Sundarbans to tea country, planned with local experts for travelers from around the world.",
+    "toursDescription": "Browse guided tours across Bangladesh with itineraries, durations and prices.",
+    "destinationsDescription": "Explore destinations across Bangladesh and the tours that visit them.",
+    "aboutDescription": "Learn about Delta Loom Travels and the local guides behind every journey.",
+    "contactDescription": "Send us your travel plans and we will reply by email."
   },
   "Footer": {
     "tagline": "Journeys woven from the heart of the delta.",
