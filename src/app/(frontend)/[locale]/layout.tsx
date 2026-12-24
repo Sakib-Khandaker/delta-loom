@@ -32,6 +32,10 @@ export async function generateMetadata({
 
   return {
     metadataBase: new URL(siteUrl),
+    robots:
+      process.env.ALLOW_INDEXING === 'true'
+        ? undefined
+        : { index: false, follow: false },
     title: { default: t('siteTitle'), template: `%s | ${siteName}` },
     description: t('siteDescription'),
     openGraph: {

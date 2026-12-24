@@ -13,6 +13,8 @@ import { Inquiries } from './collections/Inquiries'
 import { Pages } from './collections/Pages'
 import { SiteSettings } from './globals/SiteSettings'
 
+import { vercelBlobStorage } from '@payloadcms/storage-vercel-blob'
+
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
@@ -45,6 +47,15 @@ export default buildConfig({
     },
   }),
   sharp,
-  plugins: [],
+    plugins: [
+    vercelBlobStorage({
+      // টোকেন না থাকলে (লোকালে) আগের মতো ডিস্কেই সংরক্ষণ হবে
+      enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
+      collections: { media: true },
+      token: process.env.BLOB_READ_WRITE_TOKEN,
+      // ব্রাউজার থেকে সরাসরি আপলোড, Vercel-এর ৪.৫ MB অনুরোধ-সীমা এড়াতে
+      clientUploads: true,
+    }),
+  ],
 
 })
